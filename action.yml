@@ -101,8 +101,8 @@ runs:
       with:
         php-version: ${{matrix.php-version}}
         extensions: bcmath, bz2, curl, gd, intl, mbstring, mysql,mysqlnd, mysqli, opcache, pdo_mysql, pgsql, json,soap, xml, zip
-        coverage: xdebug
-        ini-values: assert.exception=1,zend.assertions=1
+        coverage: none
+        ini-values: assert.exception=1,zend.assertions=1,opcache.jit=disable
       env:
         update: true
 
@@ -112,7 +112,7 @@ runs:
       with:
         php-version: ${{matrix.php-version}}
         extensions: bcmath, bz2, curl, gd, intl, mbstring, mysql,mysqlnd, mysqli, opcache, pdo_mysql, pgsql, json,soap, xml, zip
-        coverage: xdebug
+        coverage: none
       env:
         update: true
 

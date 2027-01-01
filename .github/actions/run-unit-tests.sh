@@ -111,6 +111,8 @@ while getopts "CPcpdRJj" opt; do
 
   if [ "$DO_COVERAGE" -eq 1 ]; then
     export XDEBUG_MODE=coverage
+  else
+    PHPUNIT="$PHPUNIT --no-coverage"
   fi
 
   $PHPUNIT $DEBUG ${TEST_SUITES%%,}
